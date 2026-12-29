@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: job_market_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: job_market_dw
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: REDACTED_PASSWORD
+    ports:
+      - "5433:5432"
+    volumes:
+      - job_market_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d job_market_dw"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  job_market_postgres_data:

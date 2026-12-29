@@ -1,0 +1,7 @@
+requests
+pymongo
+pandas
+python-dotenv
+pyspark==4.2.1
+psycopg2-binary
+sqlalchemy
